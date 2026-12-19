@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-source libraries — Kinotome for Mac</title>
+  <meta name="description" content="Download the FFmpeg, libvpx and SVT-AV1 source archives, build settings and checksums for Kinotome.">
+  <link rel="canonical" href="https://kinotome.com/source/">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../kinotome.png" width="48" height="48" alt="">Kinotome</a>
+    <nav aria-label="Main">
+      <a href="../">Help</a>
+      <a href="../#shortcuts">Shortcuts</a>
+      <a aria-current="page" href="./">Source code</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Open-source libraries<span>.</span></h1>
+    <p class="lead">These are the original source archives and build settings for the video libraries in Kinotome for Mac.</p>
+    <section>
+      <h2>FFmpeg 9.1 and its dependencies</h2>
+      <p>To match your copy of Kinotome, open <strong>Kinotome → About Kinotome</strong> and check the FFmpeg version in the acknowledgements.</p>
+      <ul class="downloads">
+        <li><a href="ffmpeg-9.1/ffmpeg-9.1.tar.xz" download>FFmpeg 9.1 <small>tar.xz · 12.6 MB</small></a></li>
+        <li><a href="ffmpeg-9.1/libvpx-1.17.0.tar.gz" download>libvpx 1.17.0 <small>tar.gz · 5.7 MB</small></a></li>
+        <li><a href="ffmpeg-9.1/SVT-AV1-v4.3.0.tar.gz" download>SVT-AV1 4.3.0 <small>tar.gz · 11.2 MB</small></a></li>
+        <li><a href="ffmpeg-9.1/BUILD.txt">Build settings <small>BUILD.txt</small></a></li>
+        <li><a href="ffmpeg-9.1/SHA256SUMS" download>SHA-256 checksums <small>SHA256SUMS</small></a></li>
+      </ul>
+      <details>
+        <summary>How do I verify the downloads?</summary>
+        <p>Save all five files in the same folder using their original names. Open Terminal in that folder and run <code>shasum -a 256 -c SHA256SUMS</code>. Each archive and the build settings should report <strong>OK</strong>.</p>
+      </details>
+    </section>
+  </main>
+  <footer><span>© Paul Colton</span><a href="../">Kinotome Help</a></footer>
+</body>
+</html>

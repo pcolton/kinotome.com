@@ -1,0 +1,17 @@
+FFmpeg 9.1, unmodified, from https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+SHA-256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+Built by Scripts/build-ffmpeg.sh with:
+./configure --prefix=/ffmpeg --arch=arm64 --cc=clang --enable-shared --disable-static --install-name-dir=@rpath --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-network --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib --enable-videotoolbox --enable-audiotoolbox --enable-libvpx --enable-libsvtav1 --pkg-config-flags=--static --disable-everything --enable-demuxers --enable-muxers --enable-parsers --enable-bsfs --enable-protocol=file --enable-decoder=av1\,h264\,hevc\,prores\,vp9\,cfhd\,cinepak\,dnxhd\,dvvideo\,ffv1\,ffvhuff\,flv\,h263\,h263p\,huffyuv\,jpeg2000\,magicyuv\,mjpeg\,mjpegb\,mpeg1video\,mpeg2video\,msrle\,msvideo1\,png\,qtrle\,r10k\,r210\,rawvideo\,theora\,utvideo\,v210\,vp3\,vp8\,mpeg4\,msmpeg4v1\,msmpeg4v2\,msmpeg4v3\,rv10\,rv20\,rv30\,rv40\,svq1\,svq3\,vp6\,vp6a\,vp6f\,wmv1\,wmv2\,eac3_at\,aac\,amrnb\,qdm2\,qdmc\,ac3\,adpcm_g722\,adpcm_g726\,adpcm_ima_qt\,adpcm_ima_wav\,adpcm_ms\,adpcm_swf\,alac\,dvaudio\,flac\,gsm\,gsm_ms\,mp1\,mp2\,mp3float\,opus\,s302m\,speex\,tta\,vorbis\,wavpack\,cook\,mlp\,ra_144\,ra_288\,sipr\,wmav1\,wmav2\,pcm_alaw\,pcm_bluray\,pcm_dvd\,pcm_dvda\,pcm_f16le\,pcm_f24le\,pcm_f32be\,pcm_f32le\,pcm_f64be\,pcm_f64le\,pcm_lxf\,pcm_mulaw\,pcm_s16be\,pcm_s16be_planar\,pcm_s16le\,pcm_s16le_planar\,pcm_s24be\,pcm_s24daud\,pcm_s24le\,pcm_s24le_planar\,pcm_s32be\,pcm_s32le\,pcm_s32le_planar\,pcm_s64be\,pcm_s64le\,pcm_s8\,pcm_s8_planar\,pcm_sga\,pcm_u16be\,pcm_u16le\,pcm_u24be\,pcm_u24le\,pcm_u32be\,pcm_u32le\,pcm_u8\,pcm_vidc --enable-encoder=libsvtav1\,libvpx_vp8\,libvpx_vp9\,mpeg1video\,mpeg2video --enable-hwaccel=av1_videotoolbox\,h263_videotoolbox\,h264_videotoolbox\,hevc_videotoolbox\,mpeg1_videotoolbox\,mpeg2_videotoolbox\,mpeg4_videotoolbox\,prores_videotoolbox\,vp9_videotoolbox --extra-cflags=-mmacosx-version-min=26.0 --extra-ldflags=-mmacosx-version-min=26.0\ -Wl\,-headerpad_max_install_names
+
+Everything in FFmpeg is turned off except what that line names: 117 decoders, 5 encoders and
+9 hardware decoders, with every kind of file, parser and stream filter. Only files on disk can be reached.
+
+Linked into libavcodec as static libraries, both unmodified:
+
+libvpx 1.17.0 from https://github.com/webmproject/libvpx/archive/refs/tags/v1.17.0.tar.gz
+SHA-256 1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a
+./configure --target=arm64-darwin25-gcc --prefix=/deps --disable-shared --enable-static --enable-pic --enable-vp8 --enable-vp9 --enable-vp9-highbitdepth --disable-vp8-decoder --disable-vp9-decoder --disable-examples --disable-tools --disable-docs --disable-unit-tests --disable-webm-io --disable-libyuv --extra-cflags=-mmacosx-version-min=26.0
+
+SVT-AV1 4.3.0 from https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.gz
+SHA-256 95ce8fc2381ba707e65ac8b9b2e165915bfbe9cd4d2f7b0f58d64ce31bd98f6d
+cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_APPS=OFF -DBUILD_TESTING=OFF -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0 -DCMAKE_POSITION_INDEPENDENT_CODE=ON

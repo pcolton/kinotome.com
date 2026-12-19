@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinotome Help — Cut video on your Mac</title>
+  <meta name="description" content="Learn how to remove a section of video, trim to a selection, split clips and save your edits in Kinotome for Mac.">
+  <link rel="canonical" href="https://kinotome.com/">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="timeline.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="kinotome.png" width="48" height="48" alt="">Kinotome</a>
+    <nav aria-label="Main">
+      <a aria-current="page" href="./">Help</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="source/">Source code</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Cut video on your Mac<span>.</span></h1>
+    <p class="lead">Keep a favorite moment, cut out a pause, or split a recording into clips.</p>
+
+    <figure data-edit="select">
+      <div class="timeline" aria-hidden="true">
+        <div class="ruler"><span>0:00</span><span>0:03</span><span>0:06</span><span>0:09</span><span>0:12</span><span>0:15</span></div>
+        <div class="frames">
+          <div class="before"></div>
+          <div class="selection"></div>
+          <div class="after"></div>
+        </div>
+      </div>
+      <figcaption>
+        <div role="group" aria-label="Preview an edit" hidden>
+          <button type="button" value="select" aria-pressed="true">Select</button>
+          <button type="button" value="remove" aria-pressed="false">Remove</button>
+          <button type="button" value="trim" aria-pressed="false">Trim</button>
+        </div>
+        <span aria-live="polite">6 seconds selected in a 15‑second video.</span>
+      </figcaption>
+    </figure>
+
+    <section>
+      <h2>Make your first cut</h2>
+      <ol>
+        <li><h3>Open a video</h3>
+          <p>Drag a file onto Kinotome or press <kbd>⌘</kbd>&nbsp;<kbd>O</kbd> to choose one. Press <kbd>Space</kbd> to play or pause.</p>
+        </li>
+        <li><h3>Select a section</h3>
+          <p>Drag across the timeline. To fine-tune the selection, click either edge and use the left and right arrow keys to move it one frame at a time.</p>
+        </li>
+        <li><h3>Choose what to keep</h3>
+          <p>Click <strong>Remove</strong> to cut out the selection and close the gap. Click <strong>Trim</strong> to keep only the selection. You can undo either edit with <kbd>⌘</kbd>&nbsp;<kbd>Z</kbd>.</p>
+        </li>
+        <li><h3>Save the result</h3>
+          <p>Press <kbd>⌘</kbd>&nbsp;<kbd>S</kbd> and choose where to save. Give the edited video a new name to keep the original alongside it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <dl>
+        <div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Step back or forward one frame</dt><dd><kbd>←</kbd>&nbsp;<kbd>→</kbd></dd></div>
+        <div><dt>Set the start or end of a selection</dt><dd><kbd>I</kbd>&nbsp;<kbd>O</kbd></dd></div>
+        <div><dt>Deselect</dt><dd><kbd>⌘</kbd>&nbsp;<kbd>D</kbd></dd></div>
+        <div><dt>Remove the selection</dt><dd><kbd>Delete</kbd></dd></div>
+        <div><dt>Trim to the selection</dt><dd><kbd>⌘</kbd>&nbsp;<kbd>T</kbd></dd></div>
+        <div><dt>Split at the playhead</dt><dd><kbd>⌘</kbd>&nbsp;<kbd>B</kbd></dd></div>
+        <div><dt>Fit the whole video in the timeline</dt><dd><kbd>⌘</kbd>&nbsp;<kbd>0</kbd></dd></div>
+        <div><dt>Save as one video</dt><dd><kbd>⇧</kbd>&nbsp;<kbd>⌘</kbd>&nbsp;<kbd>S</kbd></dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Common questions</h2>
+      <details>
+        <summary>How do I save separate clips?</summary>
+        <p>Move the playhead to each place you want a new clip to start and click <strong>Split</strong>. Press <kbd>⌘</kbd>&nbsp;<kbd>S</kbd> and choose a folder. Kinotome saves each clip as its own file. To keep them together, choose <strong>File → Save as One Video</strong>.</p>
+      </details>
+      <details>
+        <summary>Can I save just the audio?</summary>
+        <p>Choose <strong>File → Save Sound Only</strong>. If you split the video, you’ll get a separate audio file for each clip.</p>
+      </details>
+      <details>
+        <summary>What happens to the video quality?</summary>
+        <p>Kinotome copies the original frames wherever possible. It may need to re-encode a few frames around a cut. Open the <strong>Inspector</strong> to see how Kinotome can cut your file.</p>
+      </details>
+    </section>
+  </main>
+  <footer><span>© Paul Colton</span><a href="source/">Open-source libraries</a></footer>
+</body>
+</html>

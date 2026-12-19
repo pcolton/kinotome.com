@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfcfc;
+  --ink: #191a1f;
+  --text: #454750;
+  --muted: #65676f;
+  --line: #dedee2;
+  --track: #ededf0;
+  --raised: white;
+  --accent: #ff671b;
+  --link: #ab3b07;
+  font: 106.25%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151619;
+    --ink: #fafafa;
+    --text: #d3d4d7;
+    --muted: #b0b1b8;
+    --line: #38393f;
+    --track: #28292e;
+    --raised: #42444b;
+    --link: #ffa46d;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 56rem; padding: 0 5vw; box-sizing: content-box }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .22em }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px }
+header, footer, nav, .brand, figcaption, dl div, .downloads a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header, footer { font-size: .88rem; color: var(--muted); font-weight: 500; flex-wrap: wrap }
+header { padding: 1.1rem 0; border-bottom: 1px solid var(--line) }
+.brand {
+  gap: .35rem;
+  margin-left: -5px;
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 680;
+  letter-spacing: -.04em;
+}
+nav { gap: clamp(.85rem, 3vw, 2rem) }
+[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: .48rem;
+}
+footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem }
+h1, h2, h3 { line-height: 1.14; text-wrap: balance; margin: 0; font-weight: 690 }
+h1 { margin-top: clamp(2.4rem, 6vw, 4.5rem); font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.04em }
+h1 span { color: var(--accent) }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2rem); letter-spacing: -.04em; margin-bottom: 1.3rem }
+h3 { font-size: 1.16rem; letter-spacing: -.025em }
+p { color: var(--text); margin: .4rem 0 0; text-wrap: pretty }
+.lead { font-size: clamp(1.1rem, 2.1vw, 1.32rem); margin-top: .8rem; max-width: 40em; line-height: 1.4 }
+section { margin-top: 3.3rem; max-width: 45rem; scroll-margin-top: 1.75rem }
+ol { list-style: none; padding: 0; margin: 0 }
+ol li { position: relative; padding-left: 2.75rem; margin-top: 1.8rem }
+ol li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: -.25rem;
+  left: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  text-align: center;
+  line-height: 1.85rem;
+  font-weight: 650;
+  font-size: .91rem;
+  border-radius: 50%;
+  color: var(--link);
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+}
+kbd {
+  display: inline-block;
+  vertical-align: .1em;
+  min-width: 1.65em;
+  text-align: center;
+  padding: 0 .36em;
+  font: 550 .84rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .35em;
+  box-shadow: 0 1px var(--line);
+}
+dl div, details, .downloads li { border-top: 1px solid var(--line) }
+dl div, .downloads a { padding: .8rem 0 }
+dd { margin: 0; white-space: nowrap }
+summary { padding: 1rem 0; cursor: pointer; font-weight: 600 }
+summary::marker { color: var(--link) }
+details p { margin: 0 0 1.35rem }
+code { overflow-wrap: anywhere; font-size: .9em }
+.downloads { list-style: none; padding: 0; margin: 2rem 0 0 }
+.downloads a { color: var(--link); font-weight: 600 }
+small { color: var(--muted); font-weight: 450; text-align: right }
+figure { margin: 2.4rem 0 0; border-bottom: 1px solid var(--line) }
+.ruler {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 500 .75rem/1.5 ui-monospace, monospace;
+  padding-bottom: .85rem;
+  background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 2%) bottom left / 100% 5px no-repeat;
+  margin-bottom: 6px;
+}
+.frames {
+  display: flex;
+  aspect-ratio: 1200 / 116;
+  border-radius: .55rem;
+  background: var(--track);
+}
+.frames > div { background: url(flight.svg) no-repeat }
+.frames :is(.before, .after) { width: 30%; background-size: calc(1000% / 3) 100% }
+.before { border-radius: .55rem 0 0 .55rem }
+.frames .after { background-position: right; border-radius: 0 .55rem .55rem 0 }
+.frames .selection { position: relative; width: 40%; background-size: 250% 100%; background-position: center }
+[data-edit="select"] :is(.before, .after) { filter: brightness(.63) }
+[data-edit="select"] .selection {
+  outline: 3px solid var(--accent);
+  border-radius: .35rem;
+  z-index: 1;
+}
+[data-edit="select"] .selection::before, [data-edit="select"] .selection::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: .75rem;
+  background: linear-gradient(#522000 0 0) center / 2px 35% no-repeat var(--accent);
+}
+.selection::before { left: -.25rem; border-radius: .24rem 0 0 .24rem }
+.selection::after { right: -.25rem; border-radius: 0 .24rem .24rem 0 }
+[data-edit="remove"] .selection, [data-edit="trim"] :is(.before, .after) { display: none }
+[data-edit="trim"] .selection { border-radius: .55rem }
+figcaption { padding: 1.25rem 0 1.6rem; font-size: .93rem; color: var(--text); text-wrap: pretty }
+[role="group"] { flex-shrink: 0; padding: 4px; background: var(--track); border-radius: .72rem }
+button {
+  background: transparent;
+  border: 0;
+  border-radius: .52rem;
+  padding: .45rem .95rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  color: var(--text);
+  min-height: 2.2rem;
+}
+button:hover { color: var(--link) }
+[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 4px #0002 }
+@media (max-width: 50rem) {
+  figcaption { flex-direction: column; gap: .85rem; text-align: center }
+  figcaption span { min-height: 3.2em; text-wrap: balance }
+}
+@media (max-width: 36rem) {
+  header { gap: .65rem; padding: .8rem 0 }
+  .brand { font-size: 1.05rem; gap: .2rem }
+  .brand img { width: 36px; height: 36px }
+  nav { font-size: .78rem; gap: .75rem }
+  section { margin-top: 2.5rem }
+  .frames { aspect-ratio: 9 }
+  ol li { padding-left: 2.25rem }
+  button { padding: .55rem .67rem }
+  dt, .downloads a, footer { font-size: .89rem }
+  small { font-size: .78rem }
+}
+@media (max-width: 24rem) {
+  header { flex-direction: column; padding-bottom: 1.1rem }
+  nav { gap: 1.6rem }
+}
