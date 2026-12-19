@@ -3,9 +3,8 @@ const controls = figure.querySelector(".controls");
 const edits = controls.querySelector('[role="group"]');
 const playback = controls.querySelector(".playback");
 const caption = figure.querySelector("figcaption span");
-const demo = document.querySelector(".demo");
-const dialog = document.querySelector("dialog");
-const movie = dialog.querySelector("video");
+const startDemo = document.querySelector(".start-demo");
+const movie = document.querySelector("#demo video");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const descriptions = {
   select: caption.textContent,
@@ -48,44 +47,50 @@ progress.addEventListener("animationiteration", () => {
 });
 
 function syncVisibility() {
-  progress.style.animationPlayState = document.hidden || dialog.open ? "paused" : "running";
+  progress.style.animationPlayState = document.hidden ? "paused" : "running";
 }
 document.addEventListener("visibilitychange", syncVisibility);
 syncVisibility();
 
-// Keep the direct MP4 link usable without JavaScript and load the film only on request.
-if (dialog.showModal) {
-  demo.setAttribute("aria-haspopup", "dialog");
-  demo.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.showModal();
-    syncVisibility();
-    if (!movie.src) movie.src = demo.href;
-    movie.play().catch(() => { /* Native controls remain available if playback requires a tap. */ });
-  });
-  dialog.querySelector("button").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener("close", () => {
-    movie.pause();
-    movie.currentTime = 0;
-    syncVisibility();
-  });
-}
+// Native controls work without JavaScript and take over after the poster is pressed.
+movie.controls = false;
+startDemo.hidden = false;
+startDemo.addEventListener("click", () => {
+  startDemo.hidden = true;
+  movie.controls = true;
+  movie.focus({ preventScroll: true });
+  movie.play().catch(() => { /* Keep native controls available to retry. */ });
+});
 
-playback.addEventListener("click", () => setPlaying(!playback.classList.contains("playing")));
-edits.addEventListener("focusin", () => setPlaying(false));
+let resumeExamples = false;
+movie.addEventListener("play", () => {
+  resumeExamples = playback.classList.contains("playing");
+  setPlaying(false);
+});
+movie.addEventListener("pause", () => {
+  if (resumeExamples) setPlaying(true);
+  resumeExamples = false;
+});
+
+playback.addEventListener("click", () => {
+  resumeExamples = false;
+  if (!movie.paused) movie.pause();
+  setPlaying(!playback.classList.contains("playing"));
+});
+function chooseManually() {
+  resumeExamples = false;
+  setPlaying(false);
+}
+edits.addEventListener("focusin", chooseManually);
 edits.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
-  setPlaying(false);
+  chooseManually();
   showEdit(button);
 });
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) {
-    setPlaying(false);
+    chooseManually();
     showEdit(edits.querySelector('[aria-pressed="true"]'));
   }
 });

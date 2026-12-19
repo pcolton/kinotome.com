@@ -62,53 +62,46 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2rem); letter-spacing: -.04em; margin-botto
 h3 { font-size: 1.16rem; letter-spacing: -.025em }
 p { color: var(--text); margin: .4rem 0 0; text-wrap: pretty }
 .lead { font-size: clamp(1.1rem, 2.1vw, 1.32rem); margin-top: .8rem; max-width: 40em; line-height: 1.4 }
-.intro { display: flex; align-items: center; gap: 1.6rem; margin-top: clamp(2.4rem, 6vw, 4.5rem) }
-.intro h1 { margin: 0 }
-.demo {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  flex: 0 0 22%;
-  gap: .4rem;
-  margin-left: auto;
-  font-size: .88rem;
-  font-weight: 600;
+main:has(#demo) h1 { margin-top: clamp(1.7rem, 3.6vw, 2.8rem) }
+#demo {
+  position: relative;
+  margin-top: clamp(1.2rem, 2.9vw, 2rem);
+  border-radius: clamp(.65rem, 1.6vw, 1rem);
+  overflow: hidden;
+  background: #101117;
 }
-.duration { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; margin-left: auto }
-.thumbnail { position: relative; display: grid; place-items: center; width: 100% }
-.thumbnail img { width: 100%; height: auto; border-radius: .7rem }
-.thumbnail svg { position: absolute }
-.demo:hover circle { fill: #b73f05 }
-body:has(dialog[open]) { overflow: hidden }
-dialog {
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9 }
+video:focus-visible, .start-demo:focus-visible { outline-color: white; outline-offset: -4px }
+#demo .start-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: #201008;
+  background: transparent;
   padding: 0;
-  border: none;
-  border-radius: .9rem;
-  background: #131418;
-  color: white;
-  width: min(94vw, 75rem, (96dvh - 3.2rem) * 16 / 9);
-  max-width: 100%;
+  font-size: clamp(.73rem, 1.9vw, 1.05rem);
 }
-dialog::backdrop { background: rgb(0 0 0 / 80%) }
-.movie-bar {
+.start-demo span {
+  position: absolute;
+  top: 76%;
+  left: 4.1%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 3.2rem;
-  padding: 0 .45rem 0 1.15rem;
-  font-size: .94rem;
-  font-weight: 600;
+  gap: .55em;
+  background: #ff843b;
+  border-radius: 2rem;
+  font-weight: 680;
+  padding: .66em 1.1em;
 }
-.movie-bar button { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; color: white }
-.movie-bar button:hover { color: var(--accent) }
-.movie-bar button:focus-visible { outline-color: var(--accent); outline-offset: -3px }
-video { display: block; width: 100%; height: auto; background: black }
-@media (max-width: 47rem) {
-  .intro { display: block }
-  .demo { width: fit-content; margin: 1.1rem 0 0; flex-wrap: nowrap; gap: .75rem; font-size: .95rem }
-  .thumbnail { width: 5.3rem }
-  .thumbnail img { border-radius: .45rem }
-  .thumbnail svg { width: 30px }
+.start-demo:hover span, .start-demo:focus-visible span { background: #ff9a5d }
+.start-demo svg { width: .87em; height: .87em }
+.start-demo small { color: inherit; font-weight: 520; font-size: .88em }
+.examples { margin: clamp(2.2rem, 5vw, 3.4rem) 0 0 }
+@media (max-width: 32rem) {
+  .start-demo span { padding: .45em .7em; gap: .35em }
+}
+@media (max-width: 26rem) {
+  .start-demo small { display: none }
 }
 section { margin-top: 3.3rem; max-width: 45rem; scroll-margin-top: 1.75rem }
 ol { list-style: none; padding: 0; margin: 0 }
@@ -151,7 +144,7 @@ code { overflow-wrap: anywhere; font-size: .9em }
 .downloads { list-style: none; padding: 0; margin: 2rem 0 0 }
 .downloads a { color: var(--link); font-weight: 600 }
 small { color: var(--muted); font-weight: 450; text-align: right }
-figure { margin: 2.4rem 0 0; border-bottom: 1px solid var(--line) }
+figure { margin: 1.5rem 0 0; border-bottom: 1px solid var(--line) }
 .ruler {
   display: flex;
   justify-content: space-between;

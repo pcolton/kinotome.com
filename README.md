@@ -8,7 +8,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the rep
 
 The preview cycles through Select, Remove, Trim and Split every five seconds. Check that the clips slide together for Remove, that the selection returns before Trim and that Split opens a gap at six seconds. Choosing an edit pauses the cycle. Play resumes it. With Reduce Motion on, the preview starts paused and each change is immediate.
 
-Open **Watch demo** and check playback with sound, keyboard dismissal and the return to the previous preview state. The 36-second film loads on demand. The link opens the MP4 directly when JavaScript is unavailable. The website uses `kinotome-demo.mp4`, `kinotome-demo.jpg` for the poster and `watch.jpg` for the link thumbnail.
+Play the embedded 36-second demo on desktop and mobile. Check that the pointer follows the selection, that the app window stays fixed, and that native playback controls appear. Playing the film pauses the examples. Pausing or finishing it resumes them only if they were running. With JavaScript disabled, the video has native controls from the start. When replacing the MP4 and poster, update both query versions in the HTML.
 
 Run `./check.sh` before pushing. GitHub Pages serves `/docs` on `main` directly. No build step, package installation or deployment token is needed. Keep `.nojekyll` and the domain file in the publishing directory. Check the [deployment](https://github.com/pcolton/kinotome.com/actions) after a push, then run `./check.sh https://kinotome.com` to compare the live site and downloads with the local files.
 

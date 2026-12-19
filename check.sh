@@ -6,9 +6,9 @@ test -f .nojekyll
 test -s index.html
 test -s source/index.html
 test -s 404.html
-for asset in kinotome-demo.mp4 kinotome-demo.jpg watch.jpg; do
+for asset in kinotome-demo.mp4 kinotome-demo.jpg; do
   test -s "$asset"
-  grep -Fq "\"$asset\"" index.html
+  grep -Fq "\"$asset?" index.html
 done
 
 for manifest in source/*/SHA256SUMS; do
