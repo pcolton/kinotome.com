@@ -62,6 +62,54 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2rem); letter-spacing: -.04em; margin-botto
 h3 { font-size: 1.16rem; letter-spacing: -.025em }
 p { color: var(--text); margin: .4rem 0 0; text-wrap: pretty }
 .lead { font-size: clamp(1.1rem, 2.1vw, 1.32rem); margin-top: .8rem; max-width: 40em; line-height: 1.4 }
+.intro { display: flex; align-items: center; gap: 1.6rem; margin-top: clamp(2.4rem, 6vw, 4.5rem) }
+.intro h1 { margin: 0 }
+.demo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 0 0 22%;
+  gap: .4rem;
+  margin-left: auto;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.duration { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; margin-left: auto }
+.thumbnail { position: relative; display: grid; place-items: center; width: 100% }
+.thumbnail img { width: 100%; height: auto; border-radius: .7rem }
+.thumbnail svg { position: absolute }
+.demo:hover circle { fill: #b73f05 }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: .9rem;
+  background: #131418;
+  color: white;
+  width: min(94vw, 75rem, (96dvh - 3.2rem) * 16 / 9);
+  max-width: 100%;
+}
+dialog::backdrop { background: rgb(0 0 0 / 80%) }
+.movie-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.2rem;
+  padding: 0 .45rem 0 1.15rem;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.movie-bar button { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; color: white }
+.movie-bar button:hover { color: var(--accent) }
+.movie-bar button:focus-visible { outline-color: var(--accent); outline-offset: -3px }
+video { display: block; width: 100%; height: auto; background: black }
+@media (max-width: 47rem) {
+  .intro { display: block }
+  .demo { width: fit-content; margin: 1.1rem 0 0; flex-wrap: nowrap; gap: .75rem; font-size: .95rem }
+  .thumbnail { width: 5.3rem }
+  .thumbnail img { border-radius: .45rem }
+  .thumbnail svg { width: 30px }
+}
 section { margin-top: 3.3rem; max-width: 45rem; scroll-margin-top: 1.75rem }
 ol { list-style: none; padding: 0; margin: 0 }
 ol li { position: relative; padding-left: 2.75rem; margin-top: 1.8rem }
@@ -114,23 +162,30 @@ figure { margin: 2.4rem 0 0; border-bottom: 1px solid var(--line) }
   margin-bottom: 6px;
 }
 .frames {
+  position: relative;
   display: flex;
   aspect-ratio: 1200 / 116;
   border-radius: .55rem;
   background: var(--track);
 }
-.frames > div { background: url(flight.svg) no-repeat }
+.before, .after, .selection::before, .selection::after { background: url(flight.svg) no-repeat }
 .frames :is(.before, .after) { width: 30%; background-size: calc(1000% / 3) 100% }
 .before { border-radius: .55rem 0 0 .55rem }
 .frames .after { background-position: right; border-radius: 0 .55rem .55rem 0 }
-.frames .selection { position: relative; width: 40%; background-size: 250% 100%; background-position: center }
-[data-edit="select"] :is(.before, .after) { filter: brightness(.63) }
-[data-edit="select"] .selection {
-  outline: 3px solid var(--accent);
-  border-radius: .35rem;
-  z-index: 1;
+.selection { position: relative; width: 40%; border-radius: .35rem; z-index: 1 }
+/* Divide the selected frames at 0:06 so Split can open a gap without swapping out the film. */
+.selection::before, .selection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 round 0);
 }
-[data-edit="select"] .selection::before, [data-edit="select"] .selection::after {
+.selection::before { right: 75%; background-size: 1000% 100%; background-position: calc(100% / 3) }
+.selection::after { left: 25%; background-size: calc(1000% / 3) 100%; background-position: calc(400% / 7) }
+[data-edit="select"] :is(.before, .after) { filter: brightness(.63) }
+.handles { position: absolute; inset: 0; z-index: 1; border-radius: inherit; outline: 3px solid var(--accent); opacity: 0 }
+[data-edit="select"] .handles { opacity: 1 }
+.handles::before, .handles::after {
   content: "";
   position: absolute;
   top: 0;
@@ -138,29 +193,35 @@ figure { margin: 2.4rem 0 0; border-bottom: 1px solid var(--line) }
   width: .75rem;
   background: linear-gradient(#522000 0 0) center / 2px 35% no-repeat var(--accent);
 }
-.selection::before { left: -.25rem; border-radius: .24rem 0 0 .24rem }
-.selection::after { right: -.25rem; border-radius: 0 .24rem .24rem 0 }
-[data-edit="remove"] .selection, [data-edit="trim"] :is(.before, .after) { display: none }
-[data-edit="trim"] .selection { border-radius: .55rem }
-[data-edit="split"] .frames { background: transparent }
-[data-edit="split"] .before {
-  width: 40%;
-  background-size: 250% 100%;
-  clip-path: inset(0 .45rem 0 0 round .55rem);
-}
-[data-edit="split"] .after {
-  width: 60%;
-  background-size: calc(1000% / 6) 100%;
-  clip-path: inset(0 0 0 .45rem round .55rem);
-}
-[data-edit="split"] .selection { width: 0 }
-[data-edit="split"] .selection::before {
+.handles::before { left: -.25rem; border-radius: .24rem 0 0 .24rem }
+.handles::after { right: -.25rem; border-radius: 0 .24rem .24rem 0 }
+[data-edit="remove"] .selection, [data-edit="trim"] :is(.before, .after) { width: 0; opacity: 0 }
+[data-edit="trim"] .selection::before { clip-path: inset(0 round .55rem 0 0 .55rem) }
+[data-edit="trim"] .selection::after { clip-path: inset(0 round 0 .55rem .55rem 0) }
+[data-edit="split"] .frames { background: var(--paper) }
+[data-edit="split"] .selection::before { clip-path: inset(0 .45rem 0 0 round 0 .55rem .55rem 0) }
+[data-edit="split"] .selection::after { clip-path: inset(0 0 0 .45rem round .55rem 0 0 .55rem) }
+.frames::after {
   content: "";
   position: absolute;
-  inset: -5px auto -3px -6px;
+  inset: -5px auto -3px 30%;
+  margin-left: -6px;
+  opacity: 0;
+  z-index: 2;
   width: 12px;
   background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 6px, 60% 11px, 60% 100%, 40% 100%, 40% 11px, 0 6px);
+}
+[data-edit="split"] .frames::after { left: 40%; opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  /* Match the easing of the Mac timeline while keeping the fifteen-second ruler fixed. */
+  .frames { --slide: .4s cubic-bezier(.333, 0, .667, 1) }
+  .frames > div { transition: width var(--slide), opacity var(--slide), filter .3s }
+  .handles { transition: opacity .16s }
+  [data-edit="select"] .handles { transition-delay: .2s }
+  .selection::before, .selection::after { transition: clip-path var(--slide) }
+  [data-edit="split"] .selection::before, [data-edit="split"] .selection::after { transition-delay: .32s }
+  .frames::after { transition: opacity .18s, left var(--slide) }
 }
 figcaption { padding: 1.25rem 0 1.6rem; font-size: .93rem; color: var(--text); text-wrap: pretty }
 .controls:not([hidden]) { display: flex; flex-shrink: 0; align-items: center; gap: .55rem }

@@ -6,6 +6,10 @@ test -f .nojekyll
 test -s index.html
 test -s source/index.html
 test -s 404.html
+for asset in kinotome-demo.mp4 kinotome-demo.jpg watch.jpg; do
+  test -s "$asset"
+  grep -Fq "\"$asset\"" index.html
+done
 
 for manifest in source/*/SHA256SUMS; do
   (
@@ -23,7 +27,7 @@ if [[ $# -gt 0 ]]; then
   base=${1%/}
   target=$(mktemp)
   trap 'rm -f "$target"' EXIT
-  for path in index.html source/index.html style.css timeline.js *.png *.svg source/*/*; do
+  for path in index.html source/index.html style.css timeline.js *.png *.svg *.jpg *.mp4 source/*/*; do
     case "$path" in
       index.html) route='' ;;
       source/index.html) route=source ;;
