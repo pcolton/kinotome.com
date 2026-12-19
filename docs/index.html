@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kinotome Help — Cut video on your Mac</title>
-  <meta name="description" content="Learn how to remove a section of video, trim to a selection, split clips and save your edits in Kinotome for Mac.">
+  <title>Kinotome — Fast &amp; lossless video editing for Mac</title>
+  <meta name="description" content="Trim, split, and remove sections of video on your Mac. Learn how lossless cuts preserve the original quality and see what Kinotome will copy before you save.">
   <link rel="canonical" href="https://kinotome.com/">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css?v=4">
@@ -20,11 +20,11 @@
     </nav>
   </header>
   <main>
-    <h1>Cut video on your Mac<span>.</span></h1>
-    <p class="lead">Keep a favorite moment, cut out a pause, or split a recording into clips.</p>
+    <h1>Fast &amp; lossless video editing for Mac<span>.</span></h1>
+    <p class="lead">Trim a clip, cut out a pause, or split a recording. Lossless cuts preserve the original quality of every frame you keep.</p>
     <div id="demo">
       <video controls playsinline preload="none" width="1920" height="1080"
-             poster="kinotome-demo.jpg?v=2" src="kinotome-demo.mp4?v=2"
+             poster="kinotome-demo.jpg?v=3" src="kinotome-demo.mp4?v=3"
              aria-label="Editing a watch film in Kinotome" aria-describedby="movie-description">
         <a href="kinotome-demo.mp4">Watch the Kinotome demo (36 seconds)</a>
       </video>
@@ -36,10 +36,10 @@
           Play demo <small>0:36</small>
         </span>
       </button>
-      <p id="movie-description" hidden>In a 15-second film of a mechanical watch, drag to select the middle six seconds.
+      <p id="movie-description" hidden>Lossless cuts keep the original quality. In a 15-second film of a mechanical watch, drag to select the middle six seconds.
         Hover over Remove to preview the two frames that will meet. Remove joins the ends into nine seconds.
         Undo, then Trim to keep only the six seconds. Undo again and split at 0:06 to make two clips.
-        The soundtrack is instrumental.</p>
+        The clapper on the Kinotome logo snaps shut once over the music.</p>
     </div>
 
     <h2 class="examples">Try the edits</h2>
@@ -119,8 +119,8 @@
         <p>Choose <strong>File → Save Sound Only</strong>. If you split the video, you’ll get a separate audio file for each clip.</p>
       </details>
       <details>
-        <summary>What happens to the video quality?</summary>
-        <p>Kinotome copies the original frames wherever possible. It may need to re-encode a few frames around a cut. Open the <strong>Inspector</strong> to see how Kinotome can cut your file.</p>
+        <summary>How do I know if my cut is lossless?</summary>
+        <p>Press <kbd>⌘</kbd>&nbsp;<kbd>S</kbd> and look for “Every frame is copied untouched.” That means Kinotome can save your edit with no loss of video quality. If a cut requires re-encoding, the Save dialog shows how much of the video Kinotome can copy unchanged.</p>
       </details>
     </section>
   </main>
