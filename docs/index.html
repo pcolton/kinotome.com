@@ -7,8 +7,8 @@
   <meta name="description" content="Learn how to remove a section of video, trim to a selection, split clips and save your edits in Kinotome for Mac.">
   <link rel="canonical" href="https://kinotome.com/">
   <link rel="icon" href="favicon.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="timeline.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="timeline.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -33,10 +33,22 @@
         </div>
       </div>
       <figcaption>
-        <div role="group" aria-label="Preview an edit" hidden>
-          <button type="button" value="select" aria-pressed="true">Select</button>
-          <button type="button" value="remove" aria-pressed="false">Remove</button>
-          <button type="button" value="trim" aria-pressed="false">Trim</button>
+        <div class="controls" hidden>
+          <div role="group" aria-label="Preview an edit">
+            <button type="button" value="select" aria-pressed="true">Select</button>
+            <button type="button" value="remove" aria-pressed="false">Remove</button>
+            <button type="button" value="trim" aria-pressed="false">Trim</button>
+            <button type="button" value="split" aria-pressed="false">Split</button>
+          </div>
+          <button type="button" class="playback" aria-label="Play examples">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" fill="none" stroke="var(--line)" stroke-width="2"/>
+              <circle class="progress" cx="18" cy="18" r="16" fill="none" stroke="var(--accent)"
+                      stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 18 18)"/>
+              <path class="play" fill="currentColor" d="M14 11 25 18 14 25Z"/>
+              <path class="pause" fill="currentColor" d="M13 12h3.5v12H13zM19.5 12H23v12h-3.5z"/>
+            </svg>
+          </button>
         </div>
         <span aria-live="polite">6 seconds selected in a 15‑second video.</span>
       </figcaption>
