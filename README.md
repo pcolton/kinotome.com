@@ -6,6 +6,8 @@
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root. Open [the local site](http://127.0.0.1:8000/) and check the keyboard shortcuts and [source page](http://127.0.0.1:8000/source).
 
+The [Support page](https://kinotome.com/support/) and [Privacy Policy](https://kinotome.com/privacy/) are linked from the Mac app and the site footer. Keep both paths stable. The support form is a link to Tally, so the browser only contacts Tally when the visitor opens the form.
+
 The homepage doubles as Kinotome Help. Keep the sections at `#help`, `#shortcuts`, `#connect`, `#projects` and `#mix` reachable by direct links. Open the last three URLs in a fresh tab and check that the corresponding answer expands.
 
 The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. Both Mac App Store badges are inactive placeholders until a listing is available.

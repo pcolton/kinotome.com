@@ -5,6 +5,15 @@ cd "$(dirname "$0")/docs"
 test -f .nojekyll
 test -s index.html
 test -s source/index.html
+for page in support privacy; do
+  test -s "$page/index.html"
+  grep -Fq "href=\"$page/\"" index.html
+  grep -Fq 'href="mailto:hi@kinotome.com"' "$page/index.html"
+  grep -Fq "href=\"https://kinotome.com/$page/\"" "$page/index.html"
+done
+for page in index.html support/index.html; do
+  grep -Fq 'href="https://tally.so/r/dbPrlq"' "$page"
+done
 test -s 404.html
 test -s CNAME
 test -s theme.js
@@ -34,10 +43,10 @@ if [[ $# -gt 0 ]]; then
   base=${1%/}
   target=$(mktemp)
   trap 'rm -f "$target"' EXIT
-  for path in index.html source/index.html style.css theme.js timeline.js *.png *.svg *.jpg *.mp4 *.webp surf/*.webp surf/*.mp4 source/*/*; do
+  for path in index.html source/index.html support/index.html privacy/index.html style.css theme.js timeline.js *.png *.svg *.jpg *.mp4 *.webp surf/*.webp surf/*.mp4 source/*/*; do
     case "$path" in
       index.html) route='' ;;
-      source/index.html) route=source ;;
+      */index.html) route=${path%index.html} ;;
       *) route=$path ;;
     esac
     curl -fsSL --max-time 90 "$base/$route" -o "$target"
