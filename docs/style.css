@@ -96,7 +96,8 @@ h1 span, h2 span, .eyebrow, .text-link { color: var(--accent) }
 .watch:hover { background: #ff9155; color: #100900 }
 .watch svg { width: 17px; margin-left: -3px }
 .watch small { font-size: 14px; font-variant-numeric: tabular-nums; color: #592506; font-weight: 520; padding-left: 12px; border-left: 1px solid #42170050; line-height: 1.1 }
-#preview { position: relative; -webkit-user-select: none; user-select: none }
+/* On desktop the viewer fills .opening, over the static cover image. */
+#preview { -webkit-user-select: none; user-select: none }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
 .result { margin-bottom: 23px }
 .result h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.025em }
@@ -337,6 +338,27 @@ dialog video { display: block; width: 100%; height: auto; background: black }
   footer > span { width: 100% }
   .library header { gap: 8px }
   .library nav a:nth-child(2) { display: none }
+}
+/* Keep the film and controls together on phones, including landscape. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 540px) {
+  .opening > .backdrop { max-height: 500px }
+  #preview { position: relative; scroll-margin-block: 16px }
+  .result { margin-bottom: 14px }
+  #preview .viewer {
+    position: relative; z-index: auto; height: auto; aspect-ratio: 16 / 9;
+    margin: 0 2px 22px; background: #07090b; border-radius: 10px
+  }
+  #preview .viewer::after { display: none }
+  #preview .viewer :is(img, video) { height: 100%; object-position: 64% center }
+  .opening { padding-bottom: max(32px, env(safe-area-inset-bottom)) }
+}
+@media (min-width: 600px) and (max-height: 540px) and (pointer: coarse) {
+  #preview { display: grid; grid-template-columns: 2fr 3fr; column-gap: 20px; align-items: center }
+  #preview .viewer { grid-row: 1 / 4; margin: 0; align-self: center }
+  #preview .result { margin-bottom: 20px }
+  #preview .tools { margin-top: 16px }
+  #preview .length, .ruler span:nth-child(even) { display: none }
+  .ruler::after { background-size: 2.5% 4px,25% 7px }
 }
 @media (max-width: 400px) {
   nav { gap: 12px; font-size: 13px }

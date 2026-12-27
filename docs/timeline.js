@@ -2,7 +2,8 @@ const preview = document.querySelector('#preview')
 const track = preview.querySelector('.track')
 const range = track.querySelector('input')
 const frames = track.querySelector('.frames')
-const hero = document.querySelector('.backdrop img')
+const viewer = preview.querySelector('.viewer')
+const hero = viewer.querySelector('img')
 const ruler = track.querySelector('.ruler')
 const readout = track.querySelector('.playhead span')
 const clock = preview.querySelector('.clock')
@@ -34,7 +35,7 @@ function makeClip(name, ids) {
   player.playsInline = true
   player.disablePictureInPicture = true
   player.hidden = true
-  hero.parentNode.append(player)
+  viewer.append(player)
   return { name, button, shots, player }
 }
 
@@ -69,7 +70,7 @@ function displayTime(seconds) {
   const { name, id, img, button } = order[Math.min(order.length - 1, Math.floor(current / 2))]
   if (hero.src !== img.src) {
     hero.src = img.src
-    hero.parentNode.classList.toggle('changed', id !== 'ride')
+    viewer.classList.toggle('changed', id !== 'ride')
   }
   if (active?.button !== button) {
     active = clips.find(clip => clip.button === button)
@@ -84,10 +85,10 @@ function displayTime(seconds) {
   track.style.setProperty('--pos', fraction * 100 + '%')
   const width = track.clientWidth
   const space = width * fraction
+  readout.textContent = stamp(current) + '.' + String(Math.floor(current * 100 + 1e-6) % 100).padStart(2, '0')
   const half = readout.offsetWidth / 2
   readout.style.left = 1 + Math.max(half - space, Math.min(0, width - half - space)) + 'px'
   clock.textContent = stamp(current)
-  readout.textContent = stamp(current) + '.' + String(Math.floor(current * 100 + 1e-6) % 100).padStart(2, '0')
   Array.from(ruler.children).forEach((label, index) => {
     label.style.visibility = Math.abs(index / 8 - fraction) * width < 75 ? 'hidden' : ''
   })
@@ -302,14 +303,18 @@ window.addEventListener('resize', () => {
 })
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
 
-preview.querySelector('.reset').addEventListener('click', () => {
+function resetPreview() {
   pause()
   clips = original.slice()
-  renderOrder(13)
+  // The wide hero opens on Ride. Inline playback starts on the first shot.
+  renderOrder(getComputedStyle(viewer).position === 'absolute' ? 13 : 0)
+}
+preview.querySelector('.reset').addEventListener('click', () => {
+  resetPreview()
   statusText.textContent = 'Original order restored.'
 })
 preview.hidden = false
-renderOrder(13)
+resetPreview()
 
 const dialog = document.querySelector('dialog')
 const video = dialog.querySelector('video')
