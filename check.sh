@@ -6,9 +6,16 @@ test -f .nojekyll
 test -s index.html
 test -s source/index.html
 test -s 404.html
-for asset in kinotome-demo.mp4 kinotome-demo.jpg; do
-  test -s "$asset"
-  grep -Fq "\"$asset?" index.html
+test -s CNAME
+test -s theme.js
+for asset in kinotome-demo.mp4 kinotome-demo.jpg tour.mp4 tour.jpg editor.webp inspector.webp surf/ride.webp surf/{0..8}.webp surf/{coast,paddle,ride,dusk}.mp4; do
+  test -s "$asset" || { echo "Missing asset: $asset" >&2; exit 1; }
+done
+for asset in kinotome-demo.mp4 tour.mp4 editor.webp inspector.webp surf/ride.webp; do
+  grep -Fq "$asset" index.html
+done
+for asset in kinotome-demo.jpg tour.jpg; do
+  grep -Fq "$asset" timeline.js
 done
 
 for manifest in source/*/SHA256SUMS; do
@@ -27,7 +34,7 @@ if [[ $# -gt 0 ]]; then
   base=${1%/}
   target=$(mktemp)
   trap 'rm -f "$target"' EXIT
-  for path in index.html source/index.html style.css timeline.js *.png *.svg *.jpg *.mp4 source/*/*; do
+  for path in index.html source/index.html style.css theme.js timeline.js *.png *.svg *.jpg *.mp4 *.webp surf/*.webp surf/*.mp4 source/*/*; do
     case "$path" in
       index.html) route='' ;;
       source/index.html) route=source ;;

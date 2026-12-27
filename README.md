@@ -6,9 +6,15 @@
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root. Open [the local site](http://127.0.0.1:8000/) and check the keyboard shortcuts and [source page](http://127.0.0.1:8000/source).
 
-The preview cycles through Select, Remove, Trim and Split every five seconds. Check that the clips slide together for Remove, that the selection returns before Trim and that Split opens a gap at six seconds. Choosing an edit pauses the cycle. Play resumes it. With Reduce Motion on, the preview starts paused and each change is immediate.
+The homepage doubles as Kinotome Help. Keep the sections at `#help`, `#shortcuts`, `#connect`, `#projects` and `#mix` reachable by direct links. Open the last three URLs in a fresh tab and check that the corresponding answer expands.
 
-Play the embedded 36-second demo on desktop and mobile. Check that the pointer follows the selection, that the app window stays fixed, and that native playback controls appear. Playing the film pauses the examples. Pausing or finishing it resumes them only if they were running. With JavaScript disabled, the video has native controls from the start. When replacing the MP4 and poster, update both query versions in the HTML.
+The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. Both Mac App Store badges are inactive placeholders until a listing is available.
+
+Test at desktop and phone sizes. Drag the labels or thumbnails in either direction and check that each label moves with its shots. Play should start the new sequence at zero, play all four MP4s in the chosen order and stop at 20 seconds. Check that the gradual camera moves pause and resume with the playhead. Click a clip to cue it or scrub on the ruler. Check keyboard focus, arrow keys, Home and End on the clips, Escape during a drag, and reduced motion. Reset restores Coast, Paddle, Ride and Dusk with the playhead on the original Ride shot.
+
+Play both films. The main Watch demo button opens the 36-second watch film showing manual cuts with music. Watch MCP demo in the AI agents section opens the silent 24-second agent tour. Opening either pauses the timeline. Check Escape and the close button, and verify that both links open their MP4 files directly with JavaScript disabled.
+
+See [media notes](MEDIA.md) for the source of the surf stills and the product captures.
 
 Run `./check.sh` before pushing. GitHub Pages serves `/docs` on `main` directly. No build step, package installation or deployment token is needed. Keep `.nojekyll` and the domain file in the publishing directory. Check the [deployment](https://github.com/pcolton/kinotome.com/actions) after a push, then run `./check.sh https://kinotome.com` to compare the live site and downloads with the local files.
 
