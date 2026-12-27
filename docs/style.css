@@ -189,6 +189,7 @@ li::marker { color: var(--accent); font-weight: 600 }
 .topics { list-style: none; padding: 0; margin-top: 24px; color: var(--soft); font-size: 16px }
 .topics a { display: inline-block; padding-block: 5px }
 .topics a::after { content: " ↓"; color: var(--accent); margin-left: 4px }
+.topics a[href^="https://"]::after { content: " ↗" }
 .guide li p { margin-top: 6px }
 details { padding-block: 18px; border-bottom: 1px solid var(--line) }
 .guide details:first-child, dl div:first-child { padding-top: 0 }
