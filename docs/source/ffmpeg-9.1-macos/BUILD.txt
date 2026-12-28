@@ -1,0 +1,6 @@
+FFmpeg 9.1, unmodified, from https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+SHA-256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+Built by Scripts/build-ffmpeg.sh with:
+./configure --prefix=/ffmpeg --arch=arm64 --cc=clang --enable-shared --disable-static --install-name-dir=@rpath --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-swscale --disable-network --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib --disable-everything --enable-demuxers --enable-muxers --enable-parsers --enable-bsfs --enable-protocol=file --disable-decoders --disable-encoders --disable-hwaccels --extra-cflags=-mmacosx-version-min=26.0 --extra-ldflags=-mmacosx-version-min=26.0\ -Wl\,-headerpad_max_install_names
+
+No decoders, encoders or hardware accelerators. Only local file access.

@@ -31,7 +31,16 @@ for manifest in source/*/SHA256SUMS; do
   (
     cd "$(dirname "$manifest")"
     shasum -a 256 -c SHA256SUMS
-    diff -u <(awk '$1 == "SHA-256" {print $2}' BUILD.txt) <(awk '$2 != "BUILD.txt" {print $1}' SHA256SUMS)
+    # BUILD.txt records upstream inputs. The downloadable kit is assembled from those inputs.
+    diff -u <(awk '$1 == "SHA-256" {print $2}' BUILD.txt) <(awk '$2 != "BUILD.txt" && $2 !~ /^kinotome-.*-source\.tar\.gz$/ {print $1}' SHA256SUMS)
+    for kit in kinotome-*-source.tar.gz; do
+      test -f "$kit" || continue
+      awk -v file="$kit" '$2 == file {found=1} END {exit !found}' SHA256SUMS
+      tar -xOf "$kit" Source/BUILD.txt | cmp - BUILD.txt
+      for archive in ffmpeg-*.tar.xz; do
+        tar -xOf "$kit" "Source/$archive" | cmp - "$archive"
+      done
+    done
     while read -r hash file; do
       grep -Fq "href=\"$(basename "$PWD")/$file\"" ../index.html
     done < SHA256SUMS

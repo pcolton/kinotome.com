@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
   <title>Open-source libraries — Kinotome for Mac</title>
-  <meta name="description" content="Download the FFmpeg, libvpx and SVT-AV1 source archives, build settings and checksums for Kinotome.">
+  <meta name="description" content="Download the FFmpeg source, build scripts and checksums that match your version of Kinotome for Mac. Earlier downloads are also available.">
   <link rel="canonical" href="https://kinotome.com/source/">
   <link rel="icon" href="../favicon.png">
   <script src="../theme.js?v=1"></script>
@@ -23,20 +23,39 @@
   </header>
   <main class="wrap">
     <h1>Open-source libraries<span>.</span></h1>
-    <p class="lead">These are the original source archives and build settings for the video libraries in Kinotome for Mac.</p>
-    <section>
-      <h2>FFmpeg 9.1 and its dependencies</h2>
-      <p>To match your copy of Kinotome, open <strong>Kinotome → About Kinotome</strong> and check the FFmpeg version in the acknowledgements.</p>
+    <p class="lead">Find your build number in <strong>Kinotome → About Kinotome</strong>. It’s in parentheses after the version number.</p>
+    <section id="macos">
+      <h2>Kinotome 1.0 (builds 18–20)</h2>
+      <p>Kinotome uses FFmpeg 9.1 to read and write files and copy video and audio tracks. macOS and any Media Extensions you enable handle decoding. These FFmpeg libraries contain no encoders or decoders.</p>
+      <p>Download <strong>Source and scripts</strong> for the original FFmpeg source, build settings, checksums and license (GNU LGPL 2.1 or later).</p>
       <ul class="downloads">
-        <li><a href="ffmpeg-9.1/ffmpeg-9.1.tar.xz" download>FFmpeg 9.1 <small>tar.xz · 12.6 MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos/kinotome-ffmpeg-9.1-source.tar.gz" download><strong>Source and scripts</strong> <small>tar.gz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos/ffmpeg-9.1.tar.xz" download>FFmpeg 9.1 source only <small>tar.xz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos/BUILD.txt">Build settings <small>BUILD.txt</small></a></li>
+        <li><a href="ffmpeg-9.1-macos/SHA256SUMS" download>SHA-256 checksums <small>SHA256SUMS</small></a></li>
+      </ul>
+      <details>
+        <summary>How do I build the libraries?</summary>
+        <p>Unpack <strong>Source and scripts</strong> on an Apple silicon Mac with Xcode. Follow <strong>README.txt</strong> inside the <strong>Source</strong> folder to verify the files, build the four frameworks and check the result.</p>
+      </details>
+      <details>
+        <summary>How do I verify the downloads?</summary>
+        <p>Save all four files above in one folder with their original names. Open Terminal in that folder and run<br><code>shasum -a 256 -c SHA256SUMS</code>. Each of the three files listed in the checksum file should report <strong>OK</strong>.</p>
+      </details>
+    </section>
+    <section id="earlier">
+      <h2>Earlier builds</h2>
+      <p>Use these files for build 17 or an earlier copy whose acknowledgements list libvpx and SVT-AV1 alongside FFmpeg 9.1.</p>
+      <ul class="downloads">
+        <li><a href="ffmpeg-9.1/ffmpeg-9.1.tar.xz" download>FFmpeg 9.1 <small>tar.xz · 12.6&nbsp;MB</small></a></li>
         <li><a href="ffmpeg-9.1/libvpx-1.17.0.tar.gz" download>libvpx 1.17.0 <small>tar.gz · 5.7 MB</small></a></li>
         <li><a href="ffmpeg-9.1/SVT-AV1-v4.3.0.tar.gz" download>SVT-AV1 4.3.0 <small>tar.gz · 11.2 MB</small></a></li>
         <li><a href="ffmpeg-9.1/BUILD.txt">Build settings <small>BUILD.txt</small></a></li>
         <li><a href="ffmpeg-9.1/SHA256SUMS" download>SHA-256 checksums <small>SHA256SUMS</small></a></li>
       </ul>
       <details>
-        <summary>How do I verify the downloads?</summary>
-        <p>Save all five files in the same folder using their original names. Open Terminal in that folder and run <code>shasum -a 256 -c SHA256SUMS</code>. Each archive and the build settings should report <strong>OK</strong>.</p>
+        <summary>How do I verify the earlier downloads?</summary>
+        <p>Save all five files in the same folder using their original names. Open Terminal in that folder and run<br><code>shasum -a 256 -c SHA256SUMS</code>. Each archive and the build settings should report <strong>OK</strong>.</p>
       </details>
     </section>
   </main>

@@ -23,9 +23,9 @@ Run `./check.sh` before pushing. GitHub Pages serves `/docs` on `main` directly.
 ## Publish a new library build
 
 1. Add a new directory under `docs/source/`. Give each build its own directory, even when only a dependency or build setting changes. Keep earlier downloads and links intact.
-2. Copy the build's `BUILD.txt` and the three unmodified source archives into that directory. Check each archive against its SHA-256 entry in the manifest.
-3. In that directory, run `shasum -a 256 ffmpeg-*.tar.xz libvpx-*.tar.gz SVT-AV1-*.tar.gz BUILD.txt > SHA256SUMS`. Keep that file order so the check can compare it against the build manifest.
-4. Add a section for the new build to `docs/source/index.html`, including links to all five files. Run the checks and publish before distributing the app build.
+2. For the macOS codec build, use the public bundle produced from `Scripts/stage-ffmpeg-source.sh` in the app repository. Verify the bundle in a clean folder and copy it, the unmodified FFmpeg archive and its matching `BUILD.txt` into the new directory. Keep private app sources and Xcode archives out of the website.
+3. In that directory, run `shasum -a 256 kinotome-ffmpeg-*-source.tar.gz ffmpeg-*.tar.xz BUILD.txt > SHA256SUMS`. The older libvpx and SVT-AV1 recipe keeps its original files and checksums.
+4. Link each file from `docs/source/index.html`. Identify builds by the number in About Kinotome. If only the app changed and the libraries are identical, extend the existing build range. Run the checks and publish before distributing the app build.
 
 ## Custom domain
 
