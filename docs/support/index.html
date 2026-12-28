@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0c0e">
   <title>Support — Kinotome for Mac</title>
-  <meta name="description" content="Get help with Kinotome for Mac, restore your purchase, report a problem or suggest a feature.">
+  <meta name="description" content="Get help with video formats, audio tracks and lossless cuts in Kinotome for Mac. Report a problem or suggest a feature.">
   <link rel="canonical" href="https://kinotome.com/support/">
   <link rel="icon" href="../favicon.png">
   <script src="../theme.js?v=1"></script>
@@ -36,21 +36,25 @@
     <section>
       <h2>Reporting a problem</h2>
       <p>Tell us what you tried, what happened and any error message you saw. Include your macOS version and the version and build number under <strong>Kinotome → About Kinotome</strong>.</p>
-      <p>For a video issue, the file format and codec shown in the Inspector can help. You can leave out the video itself. Please remove private details from screenshots and never send passwords or payment details.</p>
+      <p>For a video issue, include the file format and the decoder shown under <strong>Video</strong> in the Inspector. If you see a format reader there, include its name too. You can leave out the video itself. Please remove private details from screenshots and never send passwords or payment details.</p>
     </section>
     <section>
       <h2>Common questions</h2>
       <details>
-        <summary>How do I restore my purchase on another Mac?</summary>
-        <p>Sign in to the Mac App Store with the Apple Account you used to unlock Kinotome. Then open Kinotome and choose <strong>Kinotome → Restore Purchases</strong>. If it still asks you to buy, check the account and contact us before buying again.</p>
+        <summary>What do I need to run Kinotome?</summary>
+        <p>Kinotome is free on Macs with Apple silicon running macOS 26 or later. You can edit and export without creating a Kinotome account.</p>
       </details>
       <details>
-        <summary>What happens when my trial ends?</summary>
-        <p>There’s no automatic charge. Your work stays intact and you can still save projects. A one-time purchase unlocks editing, exporting and agent access. Restoring a trial keeps its original end date.</p>
+        <summary>Why won’t my video open?</summary>
+        <p>Some videos need a compatible Media Extension. If you already have one, check <strong>System Settings → General → Login Items &amp; Extensions → Media Extensions</strong>. Enable the reader and decoder, then quit and reopen Kinotome. See <a href="../#formats">video format help</a> for more details.</p>
+      </details>
+      <details>
+        <summary>Why is an audio track silent?</summary>
+        <p>Check that the track is on and its volume is up in the Inspector. If the exported video is silent, check <strong>Include audio</strong> in the export dialog. If macOS can’t decode the sound, a regular export may still copy it to a compatible file. Mixing requires a decoder for each selected track.</p>
       </details>
       <details>
         <summary>Why does a cut sometimes need re-encoding?</summary>
-        <p>Some video frames depend on earlier frames. A cut between keyframes can require Kinotome to rebuild the frames around it. Check the export summary to see how much video will be copied unchanged.</p>
+        <p>Some video frames depend on earlier frames. For supported H.264 and HEVC files, Kinotome can rebuild the frames around a cut. With other files, you may need to choose a nearby keyframe. The Inspector shows the available choices under <strong>Cutting</strong>. Check the export summary to see how much video will be copied unchanged.</p>
       </details>
     </section>
     <p>For editing instructions, see <a href="../#help">Kinotome Help</a> and <a href="../#shortcuts">keyboard shortcuts</a>.</p>

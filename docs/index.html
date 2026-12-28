@@ -43,7 +43,7 @@
       <div class="wrap">
         <div class="intro">
           <h1>Lossless video<br>editing for Mac<span>.</span></h1>
-          <p>Cut and rearrange clips. Add or mix audio. With lossless cuts, there’s <strong>no video re-encoding</strong> and no loss of quality.</p>
+          <p>Trim and rearrange clips. Add or mix audio. Make lossless cuts with <strong>no video re-encoding</strong>. Free on Macs with Apple silicon and macOS 26 or later.</p>
           <div class="actions">
             <a class="watch" id="demo" href="kinotome-demo.mp4?v=3" data-video="original" aria-label="Watch demo of Remove, Trim and Split, 36 seconds"><svg aria-hidden="true"><use href="#play"/></svg>Watch demo <small>0:36</small></a>
             <button type="button" class="store-badge" disabled>
@@ -134,6 +134,7 @@
           <h2>Make your first cut<span>.</span></h2>
           <ul class="topics">
             <li><a href="#projects">Projects and autosave</a></li>
+            <li><a href="#formats">Video formats and codecs</a></li>
             <li><a href="#mix">Audio and mix exports</a></li>
             <li><a href="#connect">MCP setup</a></li>
             <li><a href="#shortcuts">Keyboard shortcuts</a></li>
@@ -156,6 +157,13 @@
             <p>By default, Kinotome creates a project in the movie’s folder and automatically saves changes. Keep the original movie and any added audio files available. Projects link to them. Change either setting in <strong>Kinotome → Settings → General</strong>.</p>
             <p>To save elsewhere, press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd>. To start fresh, choose <strong>File → New Project from Original</strong>.</p>
           </details>
+          <details id="formats">
+            <summary>Which videos can I edit on my Mac?</summary>
+            <p>Start with an H.264 or HEVC recording from your iPhone, a ProRes movie or an MP4 from your camera. Kinotome also reads files such as MKV and WebM. Two files with the same extension can use different video and audio codecs.</p>
+            <p>Press <kbd>⌘</kbd> <kbd>I</kbd> to open the Inspector. Under <strong>Video</strong>, look for the decoder and, when available, the format reader. Under <strong>Cutting</strong>, check whether you can cut at any frame or only at safe keyframes.</p>
+            <p>Some files need a compatible Media Extension. If you have one installed, go to <strong>System Settings → General → Login Items &amp; Extensions → Media Extensions</strong>. Enable its reader and decoder, then quit and reopen Kinotome.</p>
+            <p>With a compatible decoder, you can step through VP8, VP9 and AV1 video one frame at a time. Cuts are limited to safe boundaries in the file. If you can’t hear a track, you may still be able to copy it to a compatible file. Playing and mixing it require an audio decoder.</p>
+          </details>
           <details id="lossless">
             <summary>How can I tell if my export is lossless?</summary>
             <p>Open the standard video save or export dialog and look for <strong>“Every frame is copied untouched.”</strong> That means Kinotome can copy the video without re-encoding a single frame. If the dialog reports re-encoding, adjust your cut points and check again.</p>
@@ -168,7 +176,8 @@
           </details>
           <details>
             <summary>Can I export just the sound or a silent video?</summary>
-            <p>Choose <strong>File → Save Sound Only</strong> for one audio file per clip. Kinotome can cut uncompressed PCM audio at individual sample boundaries. For a silent video, switch off the sound tracks in the Inspector before exporting. You can also ask an agent to omit audio for a single export without changing your project.</p>
+            <p>For a silent video, uncheck <strong>Include audio</strong> in the video export dialog. This changes only that export. Your project keeps its audio tracks and settings.</p>
+            <p>For one audio file per clip, choose <strong>File → Save Sound Only</strong>. Kinotome can cut uncompressed PCM audio at individual sample boundaries.</p>
           </details>
           <details id="mix">
             <summary>How do I add audio and export the mix?</summary>
@@ -179,10 +188,10 @@
             <summary>How do I connect an MCP agent?</summary>
             <ol>
               <li>Open <strong>Kinotome → Settings → Agents</strong>. Choose a folder under <strong>Agents save to</strong> to limit unattended file access. Click <strong>Create Token</strong> to require a token from clients.</li>
-              <li>Click <strong>Start Server</strong>. Choose <strong>Copy Command for Claude Code</strong> and run it in Terminal, or use <strong>Copy for Other Clients</strong> to get the connection settings. Keep the token private.</li>
+              <li>Click <strong>Start Server</strong>. Review the permissions and click <strong>Allow and Start</strong> if you agree. Choose <strong>Copy Command for Claude Code</strong> and run it in Terminal, or use <strong>Copy for Other Clients</strong> to get the connection settings. Keep the token private.</li>
               <li>Keep Kinotome open. Open a movie and ask your connected agent to find scene changes.</li>
             </ol>
-            <p>The server accepts connections on your Mac. Without a token, other local programs can connect while it runs. An agent can read open video details and frames and save new files. Check what your client sends to its own service.</p>
+            <p>The server accepts connections on your Mac. Without a token, other local programs can connect while it runs. An agent can read open video details and frames and save new files. Check what your client sends to its own service. To disconnect and disable automatic startup, choose <strong>Revoke Agent Access</strong> in Agents settings.</p>
           </details>
         </div>
       </section>
