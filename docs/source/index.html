@@ -25,8 +25,33 @@
     <h1>Open-source libraries<span>.</span></h1>
     <p class="lead">Find your build number in <strong>Kinotome → About Kinotome</strong>. It’s in parentheses after the version number.</p>
     <section id="macos">
+      <h2>Kinotome 1.0 (build 22)</h2>
+      <p>To make a personal copy of Kinotome with your own version of FFmpeg, open <strong>Kinotome → About Kinotome → Show Acknowledgements</strong> and choose <strong>Save Relinking Kit…</strong>. The ZIP contains the app’s compiled object files, resources, FFmpeg source and instructions. You can use it offline on an Apple silicon Mac with Xcode.</p>
+      <p>To rebuild just the four FFmpeg libraries, download <strong>Source and scripts</strong>. It includes FFmpeg 9.1, the LGPL 2.1 or later license, additional notices and a <a href="https://github.com/FFmpeg/FFmpeg/commit/2f2d6f21eb194ff127344c3b0d038f5069182cfa">license correction from FFmpeg</a>. The patch changes only a comment in one ARM assembly file.</p>
+      <ul class="downloads">
+        <li><a href="ffmpeg-9.1-macos-22/kinotome-ffmpeg-9.1-build-22-source.tar.gz" download><strong>Source and scripts</strong> <small>tar.gz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-22/ffmpeg-9.1.tar.xz" download>Original FFmpeg 9.1 source <small>tar.xz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-22/BUILD.txt">Build settings <small>BUILD.txt</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-22/SHA256SUMS" download>SHA-256 checksums <small>SHA256SUMS</small></a></li>
+      </ul>
+      <details>
+        <summary>How do I relink a personal copy?</summary>
+        <p>Save a fresh kit from build 22 and expand the ZIP in Finder. Open Terminal in the extracted folder and run <code>bash relink.sh</code>. The script creates a separate folder beside the kit and prints the path to <strong>Kinotome Personal.app</strong>. Your installed app stays unchanged.</p>
+        <p>To use a patch or your own compatible frameworks, follow <strong>README.txt</strong> in the kit.</p>
+      </details>
+      <details>
+        <summary>How do I build the libraries?</summary>
+        <p>Unpack <strong>Source and scripts</strong> and follow <strong>README.txt</strong> in the <strong>Source</strong> folder. We tested the scripts with Xcode 27.3. Xcode’s own compiler builds working libraries, although the binaries can differ from the originals.</p>
+        <p>For a byte-for-byte match with the libraries before signing, select Xcode 27.3 with the macOS 27.3 SDK and put the Clang compiler from Swift 6.4.3 RELEASE first on your PATH. In the same Terminal window, run <code>export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"</code> before following the build steps.</p>
+      </details>
+      <details>
+        <summary>How do I verify the downloads?</summary>
+        <p>Save the four downloads in the same folder. Open Terminal there and run <code>shasum -a 256 -c SHA256SUMS</code>. Each of the three files on the list should report <strong>OK</strong>.</p>
+      </details>
+    </section>
+    <section id="macos-21">
       <h2>Kinotome 1.0 (build 21)</h2>
-      <p>Kinotome includes everything you need to relink a personal copy with a modified version of FFmpeg. Choose <strong>Kinotome → About Kinotome → Show Acknowledgements → Save Relinking Kit…</strong>. The ZIP includes the app’s compiled object files, resources, FFmpeg source and instructions. You can use it offline on an Apple silicon Mac with Xcode.</p>
+      <p>These downloads match build 21. If macOS reports that the extracted relinking kit is damaged, update to build 22 and <a href="#macos">save a fresh kit</a> from About Kinotome.</p>
       <p>To rebuild just the four FFmpeg libraries, download <strong>Source and scripts</strong>. It includes FFmpeg 9.1, the LGPL 2.1 or later license, additional notices and a <a href="https://github.com/FFmpeg/FFmpeg/commit/2f2d6f21eb194ff127344c3b0d038f5069182cfa">license correction from FFmpeg</a>. The patch changes only a comment in one ARM assembly file.</p>
       <ul class="downloads">
         <li><a href="ffmpeg-9.1-macos-21/kinotome-ffmpeg-9.1-build-21-source.tar.gz" download><strong>Source and scripts</strong> <small>tar.gz · 12.6&nbsp;MB</small></a></li>
