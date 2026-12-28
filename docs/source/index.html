@@ -25,6 +25,25 @@
     <h1>Open-source libraries<span>.</span></h1>
     <p class="lead">Find your build number in <strong>Kinotome → About Kinotome</strong>. It’s in parentheses after the version number.</p>
     <section id="macos">
+      <h2>Kinotome 1.0 (build 21)</h2>
+      <p>Kinotome includes everything you need to relink a personal copy with a modified version of FFmpeg. Choose <strong>Kinotome → About Kinotome → Show Acknowledgements → Save Relinking Kit…</strong>. The ZIP includes the app’s compiled object files, resources, FFmpeg source and instructions. You can use it offline on an Apple silicon Mac with Xcode.</p>
+      <p>To rebuild just the four FFmpeg libraries, download <strong>Source and scripts</strong>. It includes FFmpeg 9.1, the LGPL 2.1 or later license, additional notices and a <a href="https://github.com/FFmpeg/FFmpeg/commit/2f2d6f21eb194ff127344c3b0d038f5069182cfa">license correction from FFmpeg</a>. The patch changes only a comment in one ARM assembly file.</p>
+      <ul class="downloads">
+        <li><a href="ffmpeg-9.1-macos-21/kinotome-ffmpeg-9.1-build-21-source.tar.gz" download><strong>Source and scripts</strong> <small>tar.gz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-21/ffmpeg-9.1.tar.xz" download>Original FFmpeg 9.1 source <small>tar.xz · 12.6&nbsp;MB</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-21/BUILD.txt">Build settings <small>BUILD.txt</small></a></li>
+        <li><a href="ffmpeg-9.1-macos-21/SHA256SUMS" download>SHA-256 checksums <small>SHA256SUMS</small></a></li>
+      </ul>
+      <details>
+        <summary>How do I build the libraries?</summary>
+        <p>Unpack <strong>Source and scripts</strong> and follow <strong>README.txt</strong> in the <strong>Source</strong> folder. We tested the kit with Xcode 27.3. To reproduce the original library binaries, use the macOS 27.3 SDK and the Clang compiler from Swift 6.4.3 RELEASE, with that toolchain first on your PATH. Xcode’s own compiler also works and can produce different binaries.</p>
+      </details>
+      <details>
+        <summary>How do I verify the downloads?</summary>
+        <p>Save the four downloads in the same folder. Open Terminal there and run <code>shasum -a 256 -c SHA256SUMS</code>. Each of the three files on the list should report <strong>OK</strong>.</p>
+      </details>
+    </section>
+    <section id="macos-18-20">
       <h2>Kinotome 1.0 (builds 18–20)</h2>
       <p>Kinotome uses FFmpeg 9.1 to read and write files and copy video and audio tracks. macOS and any Media Extensions you enable handle decoding. These FFmpeg libraries contain no encoders or decoders.</p>
       <p>Download <strong>Source and scripts</strong> for the original FFmpeg source, build settings, checksums and license (GNU LGPL 2.1 or later).</p>
