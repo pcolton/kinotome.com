@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="favicon.png">
   <script src="theme.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
   <script defer src="timeline.js?v=13"></script>
 </head>
 <body>
@@ -47,8 +47,11 @@
           <h1>Fast<span>.</span> Lossless Video Editing<span>.</span></h1>
           <p class="lead">Trim, split and rearrange clips. Make lossless cuts without re-encoding a single frame.</p>
           <div class="actions">
+            <a class="store-badge" href="#availability" aria-label="Coming soon to the Mac App Store. Check Mac requirements.">
+              <svg aria-hidden="true"><use href="#apple"/></svg>
+              <span><small>Coming soon to the</small> Mac App Store</span>
+            </a>
             <a class="watch" id="demo" href="kinotome-demo.mp4?v=4" data-video><svg aria-hidden="true"><use href="#play"/></svg>Watch the tour <small>0:24</small></a>
-            <a class="try" href="#preview" hidden>Try the timeline <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <p class="price"><strong>Completely free.</strong> No subscriptions, ads or tracking.</p>
         </div>
@@ -72,6 +75,7 @@
           </a>
           <h2>Split at the playhead<span>.</span></h2>
           <p>Press <kbd>⌘</kbd> <kbd>B</kbd> to turn one recording into two clips. Give each a name, change the order or save them as separate files.</p>
+          <a class="try text-link" href="#preview" hidden>Try the timeline <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
       <section id="join" class="feature join">
@@ -149,7 +153,7 @@
           </ul>
         </div>
       </section>
-      <section class="project">
+      <section id="availability" class="project">
         <p class="eyebrow">Kinotome for Mac</p>
         <h2>Free from the first cut<span>.</span></h2>
         <p>All features are free. No subscriptions, ads or tracking.<br>For Macs with Apple silicon and macOS 26 or later.</p>

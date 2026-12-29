@@ -10,7 +10,7 @@ The [Support page](https://kinotome.com/support/) and [Privacy Policy](https://k
 
 The homepage doubles as Kinotome Help. Keep the sections at `#help`, `#shortcuts`, `#connect`, `#projects` and `#mix` reachable by direct links. Open the last three URLs in a fresh tab and check that the corresponding answer expands.
 
-The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. The Mac App Store badge is a placeholder until the listing is available.
+The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. The hero’s Mac App Store link leads to requirements at `#availability` while the listing is unavailable. At launch, switch both the hero and the lower placeholder to the official download badge once [the public Mac listing](https://apps.apple.com/app/id6848644928) works.
 
 Test desktop and narrow browser widths in both themes. Open each screenshot and close it with Escape or the close button. The 24-second silent tour pauses the interactive timeline. With JavaScript disabled, the tour and screenshots open directly.
 
