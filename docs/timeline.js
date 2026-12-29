@@ -3,7 +3,7 @@ const track = preview.querySelector('.track')
 const range = track.querySelector('input')
 const frames = track.querySelector('.frames')
 const viewer = preview.querySelector('.viewer')
-const hero = viewer.querySelector('img')
+const still = viewer.querySelector('img')
 const ruler = track.querySelector('.ruler')
 const readout = track.querySelector('.playhead span')
 const clock = preview.querySelector('.clock')
@@ -26,9 +26,10 @@ function makeClip(name, ids) {
     const img = new Image()
     img.alt = ''
     img.draggable = false
-    img.src = 'surf/' + id + '.webp'
+    img.loading = 'lazy'
+    img.src = 'alpine/' + id + '.webp'
     button.append(img)
-    return { id, img, button, name }
+    return { img, button, name }
   })
   const player = document.createElement('video')
   player.muted = true
@@ -40,17 +41,17 @@ function makeClip(name, ids) {
 }
 
 const original = [
-  makeClip('Coast', [0, 1, 2]),
-  makeClip('Paddle', [3, 4]),
-  makeClip('Ride', [5, 'ride', 6]),
-  makeClip('Dusk', [7, 8])
+  makeClip('Mist', [0, 1]),
+  makeClip('Forest', [2, 3]),
+  makeClip('Ridge', [4, 5]),
+  makeClip('Lake', [6, 7])
 ]
 let clips = original.slice()
 let order = clips.flatMap(clip => clip.shots)
 const duration = order.length * 2
 let playback
 let active
-let current = 13
+let current = 0
 let playFromStart = true
 let drag
 
@@ -67,10 +68,9 @@ for (let i = 0; i <= 8; i++) {
 
 function displayTime(seconds) {
   current = Math.min(duration, Math.max(0, seconds))
-  const { name, id, img, button } = order[Math.min(order.length - 1, Math.floor(current / 2))]
-  if (hero.src !== img.src) {
-    hero.src = img.src
-    viewer.classList.toggle('changed', id !== 'ride')
+  const { name, img, button } = order[Math.min(order.length - 1, Math.floor(current / 2))]
+  if (still.src !== img.src) {
+    still.src = img.src
   }
   if (active?.button !== button) {
     active = clips.find(clip => clip.button === button)
@@ -97,7 +97,7 @@ function displayTime(seconds) {
 // Keep each short clip seekable even on servers without HTTP range support.
 // Load once on demand and remember the latest scrub position while it loads.
 async function loadClip(clip) {
-  const response = await fetch('surf/' + clip.name.toLowerCase() + '.mp4')
+  const response = await fetch('alpine/' + clip.name.toLowerCase() + '.mp4')
   if (!response.ok) throw new Error('Could not load ' + clip.name)
   clip.player.src = URL.createObjectURL(await response.blob())
   clip.player.currentTime = clip.offset
@@ -306,8 +306,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 function resetPreview() {
   pause()
   clips = original.slice()
-  // The wide hero opens on Ride. Inline playback starts on the first shot.
-  renderOrder(getComputedStyle(viewer).position === 'absolute' ? 13 : 0)
+  renderOrder(0)
 }
 preview.querySelector('.reset').addEventListener('click', () => {
   resetPreview()
@@ -316,19 +315,31 @@ preview.querySelector('.reset').addEventListener('click', () => {
 preview.hidden = false
 resetPreview()
 
-const dialog = document.querySelector('dialog')
+document.querySelectorAll('.try').forEach(link => { link.hidden = false })
+const enlarged = document.querySelector('.enlarged')
+for (const link of document.querySelectorAll('[data-image]')) {
+  link.addEventListener('click', event => {
+    if (!enlarged.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    pause()
+    const image = enlarged.querySelector('img')
+    image.alt = link.querySelector('img').alt
+    image.src = link.href
+    enlarged.showModal()
+  })
+}
+enlarged.addEventListener('click', event => { if (event.target === enlarged) enlarged.close() })
+
+const dialog = document.querySelector('.film')
 const video = dialog.querySelector('video')
 for (const link of document.querySelectorAll('[data-video]')) {
   link.addEventListener('click', event => {
     if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     pause()
-    const tour = link.dataset.video === 'tour'
-    dialog.querySelector('h2').textContent = tour ? 'Editing with an MCP agent' : 'Remove, Trim and Split'
-    dialog.querySelector('p').textContent = tour
-      ? 'An MCP agent finds scene changes, splits the movie into four clips and puts Ride first. In the Inspector, the second track drops to 35% for the stereo mix. This tour is silent.'
-      : 'Remove cuts out six seconds, Trim keeps just those six, and Split makes two clips. To save separate files from a project, choose File → Export Clips.'
-    video.poster = tour ? 'tour.jpg' : 'kinotome-demo.jpg?v=3'
+    dialog.querySelector('h2').textContent = 'Kinotome for Mac'
+    dialog.querySelector('p').textContent = 'This silent tour shows trimming, splitting, audio levels and lossless export options. It also previews joining compatible videos, coming soon in Kinotome 1.1.'
+    video.poster = 'kinotome-demo.jpg?v=4'
     video.src = link.href
     dialog.showModal()
     video.play().catch(() => { /* Native controls remain available. */ })

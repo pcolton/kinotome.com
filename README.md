@@ -6,17 +6,17 @@
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root. Open [the local site](http://127.0.0.1:8000/) and check the keyboard shortcuts and [source page](http://127.0.0.1:8000/source).
 
-The [Support page](https://kinotome.com/support/) and [Privacy Policy](https://kinotome.com/privacy/) are linked from the Mac app and the site footer. Keep both paths stable. The support form is a link to Tally, so the browser only contacts Tally when the visitor opens the form.
+The [Support page](https://kinotome.com/support/) and [Privacy Policy](https://kinotome.com/privacy/) are linked from the Mac app and the site footer. Keep both paths stable. The homepage sends questions and feedback to the Support page, which explains that replies and fixes are not guaranteed. Visitors can email or open the feedback form on Tally. The site does not embed the form.
 
 The homepage doubles as Kinotome Help. Keep the sections at `#help`, `#shortcuts`, `#connect`, `#projects` and `#mix` reachable by direct links. Open the last three URLs in a fresh tab and check that the corresponding answer expands.
 
-The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. Both Mac App Store badges are inactive placeholders until a listing is available.
+The header switch follows the system appearance until the visitor chooses light or dark mode. Check that the choice persists across reloads and the source page. The Mac App Store badge is a placeholder until the listing is available.
 
-Test at desktop and phone sizes. Drag the labels or thumbnails in either direction and check that each label moves with its shots. Play should start the new sequence at zero, play all four MP4s in the chosen order and stop at 20 seconds. Check that the gradual camera moves pause and resume with the playhead. Click a clip to cue it or scrub on the ruler. Check keyboard focus, arrow keys, Home and End on the clips, Escape during a drag, and reduced motion. Reset restores Coast, Paddle, Ride and Dusk with the playhead on the original Ride shot.
+Test desktop and narrow browser widths in both themes. Open each screenshot and close it with Escape or the close button. The 24-second silent tour pauses the interactive timeline. With JavaScript disabled, the tour and screenshots open directly.
 
-Play both films. The main Watch demo button opens the 36-second watch film showing manual cuts with music. Watch MCP demo in the AI agents section opens the silent 24-second agent tour. Opening either pauses the timeline. Check Escape and the close button, and verify that both links open their MP4 files directly with JavaScript disabled.
+Drag the timeline clips or use the arrow keys, Home and End. Escape cancels a drag. Play runs all four clips in order and stops at 16 seconds. Check pause, scrubbing and reduced motion. Reset returns to Mist, Forest, Ridge and Lake at zero.
 
-See [media notes](MEDIA.md) for the source of the surf stills and the product captures.
+See the [media notes](MEDIA.md) for the alpine sample and capture details.
 
 Run `./check.sh` before pushing. GitHub Pages serves `/docs` on `main` directly. No build step, package installation or deployment token is needed. Keep `.nojekyll` and the domain file in the publishing directory. Check the [deployment](https://github.com/pcolton/kinotome.com/actions) after a push, then run `./check.sh https://kinotome.com` to compare the live site and downloads with the local files.
 
